@@ -18,6 +18,16 @@ abstract final class Formatters {
 
   static const weekdaysShort = ['س', 'ح', 'ن', 'ث', 'ر', 'خ', 'ج'];
 
+  static const weekdaysFull = [
+    'الاثنين',
+    'الثلاثاء',
+    'الأربعاء',
+    'الخميس',
+    'الجمعة',
+    'السبت',
+    'الأحد',
+  ];
+
   static String digits(Object value) {
     return value.toString().replaceAllMapped(
       RegExp(r'\d'),
@@ -27,6 +37,12 @@ abstract final class Formatters {
 
   static String date(DateTime date) {
     return '${digits(date.day)} ${months[date.month - 1]} ${digits(date.year)}';
+  }
+
+  static String weekdayName(DateTime date) => weekdaysFull[date.weekday - 1];
+
+  static String appointmentSummary(DateTime day, String time) {
+    return '${weekdayName(day)} ${digits(day.day)} ${months[day.month - 1]} · $time';
   }
 
   static String age(int years) => '${digits(years)} سنة';

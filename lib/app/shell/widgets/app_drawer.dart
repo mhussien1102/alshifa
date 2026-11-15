@@ -49,7 +49,7 @@ class AppDrawer extends StatelessWidget {
                 DrawerItem(
                   icon: LucideIcons.calendar,
                   label: 'حجز موعد',
-                  onTap: () => openDrawerRoute(context, AppRoutes.bookAppointment),
+                  onTap: () => selectDrawerTab(navigationShell, 1),
                 ),
                 DrawerItem(
                   icon: LucideIcons.fileText,

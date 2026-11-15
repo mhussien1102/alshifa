@@ -42,12 +42,12 @@ class CustomButton extends StatelessWidget {
           style: ElevatedButton.styleFrom(
             backgroundColor: backgroundColor,
             foregroundColor: foregroundColor,
+            padding: padding,
             disabledBackgroundColor:
             (backgroundColor ?? AppColors.primary).withValues(alpha: 0.6),
             disabledForegroundColor:
             (foregroundColor ?? Colors.white).withValues(alpha: 0.9),
             minimumSize: Size(0, height),
-            padding: padding,
           ),
           child: _content(foregroundColor ?? Colors.white),
         ),
@@ -55,8 +55,8 @@ class CustomButton extends StatelessWidget {
           onPressed: action,
           style: OutlinedButton.styleFrom(
             foregroundColor: foregroundColor,
-            minimumSize: Size(0, height),
             padding: padding,
+            minimumSize: Size(0, height),
           ),
           child: _content(foregroundColor ?? AppColors.primary),
         ),
@@ -65,8 +65,8 @@ class CustomButton extends StatelessWidget {
           style: OutlinedButton.styleFrom(
             foregroundColor: AppColors.error,
             side: const BorderSide(color: AppColors.error),
-            minimumSize: Size(0, height),
             padding: padding,
+            minimumSize: Size(0, height),
           ),
           child: _content(AppColors.error),
         ),
@@ -82,9 +82,11 @@ class CustomButton extends StatelessWidget {
         child: CircularProgressIndicator(strokeWidth: 2.5, color: loaderColor),
       );
     }
-    return FittedBox(
-      fit: BoxFit.scaleDown,
-      child: Text(text, maxLines: 1, softWrap: false),
+    return Text(
+      text,
+      maxLines: 1,
+      softWrap: false,
+      overflow: TextOverflow.ellipsis,
     );
   }
 }

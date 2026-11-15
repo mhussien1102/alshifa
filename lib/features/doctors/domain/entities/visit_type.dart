@@ -1,0 +1,1 @@
+enum VisitType { inHospital, video }

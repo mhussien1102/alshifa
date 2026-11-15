@@ -5,7 +5,7 @@ import '../../../../core/constants/app_size.dart';
 import '../../../../core/utils/formaters.dart';
 import '../../../../core/widgets/custom_button.dart';
 import '../../domain/entities/payment_method.dart';
-import 'summary_row.dart';
+import '../../../../core/widgets/summary_row.dart';
 
 class PaymentBottomBar extends StatelessWidget {
   final double total;

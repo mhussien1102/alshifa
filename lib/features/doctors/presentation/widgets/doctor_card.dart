@@ -74,14 +74,15 @@ class DoctorCard extends StatelessWidget {
           ),
           const SizedBox(width: AppSizes.md),
           SizedBox(
-            width: 66,
+            width: 72,
             child: CustomButton(
               text: 'احجز',
               height: AppSizes.circleButton,
-              padding: const EdgeInsets.symmetric(horizontal: 8),
+              padding: EdgeInsets.zero,
               onPressed: onBook,
             ),
-          ),        ],
+          ),
+        ],
       ),
     );
   }

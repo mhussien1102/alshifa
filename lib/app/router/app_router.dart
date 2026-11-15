@@ -6,6 +6,8 @@ import '../../features/auth/presentation/pages/forgot_password_page.dart';
 import '../../features/auth/presentation/pages/login_page.dart';
 import '../../features/auth/presentation/pages/register_page.dart';
 import '../../features/auth/presentation/pages/reset_password_page.dart';
+import '../../features/doctors/domain/entities/doctor.dart';
+import '../../features/doctors/presentation/pages/book_appointment_page.dart';
 import '../../features/doctors/presentation/pages/doctors_page.dart';
 import '../../features/pharmacy/domain/entities/product.dart';
 import '../../features/pharmacy/presentation/pages/cart_page.dart';
@@ -102,7 +104,13 @@ abstract final class AppRouter {
       ),
       GoRoute(
         path: AppRoutes.bookAppointment,
-        builder: (context, state) => const PlaceholderPage(title: 'حجز موعد'),
+        builder: (context, state) {
+          final doctor = state.extra as Doctor?;
+          if (doctor == null) {
+            return const PlaceholderPage(title: 'حجز موعد');
+          }
+          return BookAppointmentPage(doctor: doctor);
+        },
       ),
       GoRoute(
         path: AppRoutes.notifications,

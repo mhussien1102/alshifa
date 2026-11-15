@@ -7,12 +7,14 @@ class SelectableOption extends StatelessWidget {
   final String label;
   final bool selected;
   final VoidCallback onTap;
+  final double height;
 
   const SelectableOption({
     super.key,
     required this.label,
     required this.selected,
     required this.onTap,
+    this.height = AppSizes.secondaryButtonHeight,
   });
 
   @override
@@ -30,7 +32,7 @@ class SelectableOption extends StatelessWidget {
       child: InkWell(
         onTap: onTap,
         child: SizedBox(
-          height: AppSizes.secondaryButtonHeight,
+          height: height,
           child: Center(
             child: Text(
               label,

@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/constants/app_colors.dart';
 import '../../../../core/constants/app_size.dart';
-import 'summary_row.dart';
+import '../../../../core/widgets/summary_row.dart';
 
 class ProductInfoTable extends StatelessWidget {
   final String size;

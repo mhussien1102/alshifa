@@ -4,7 +4,7 @@ import '../../../../core/constants/app_colors.dart';
 import '../../../../core/constants/app_size.dart';
 import '../../../../core/utils/formaters.dart';
 import '../../../../core/widgets/custom_button.dart';
-import 'summary_row.dart';
+import '../../../../core/widgets/summary_row.dart';
 
 class CartSummary extends StatelessWidget {
   final double total;
