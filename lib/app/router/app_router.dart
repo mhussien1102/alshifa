@@ -9,6 +9,7 @@ import '../../features/auth/presentation/pages/reset_password_page.dart';
 import '../../features/doctors/domain/entities/doctor.dart';
 import '../../features/doctors/presentation/pages/book_appointment_page.dart';
 import '../../features/doctors/presentation/pages/doctors_page.dart';
+import '../../features/notifications/presentation/pages/notification_page.dart';
 import '../../features/pharmacy/domain/entities/product.dart';
 import '../../features/pharmacy/presentation/pages/cart_page.dart';
 import '../../features/pharmacy/presentation/pages/pharmacy_page.dart';
@@ -114,7 +115,7 @@ abstract final class AppRouter {
       ),
       GoRoute(
         path: AppRoutes.notifications,
-        builder: (context, state) => const PlaceholderPage(title: 'الإشعارات'),
+        builder: (context, state) => const NotificationsPage(),
       ),
       GoRoute(
         path: AppRoutes.support,

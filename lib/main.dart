@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import 'app/router/app_router.dart';
 import 'core/theme/app_theme.dart';
+import 'features/notifications/presentation/cubit/notification_cubit.dart';
 import 'features/pharmacy/presentation/cubit/cart_cubit.dart';
 
 void main() {
@@ -14,8 +15,11 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (_) => CartCubit(),
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider(create: (_) => CartCubit()),
+        BlocProvider(create: (_) => NotificationsCubit()),
+      ],
       child: MaterialApp.router(
         debugShowCheckedModeBanner: false,
         title: 'مستشفى الشفاء',

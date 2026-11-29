@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
@@ -6,6 +7,8 @@ import '../../../core/constants/app_colors.dart';
 import '../../../core/constants/app_size.dart';
 import '../../../core/widgets/count_badge.dart';
 import '../../../features/auth/data/datasources/sample_user_data.dart';
+import '../../../features/notifications/presentation/cubit/notification_cubit.dart';
+import '../../../features/notifications/presentation/cubit/notification_state.dart';
 import '../../router/app_routes.dart';
 import '../drawer_actions.dart';
 import '../shell_actions.dart';
@@ -68,11 +71,16 @@ class AppDrawer extends StatelessWidget {
                   label: 'العربة',
                   onTap: () => openDrawerCart(context),
                 ),
-                DrawerItem(
-                  icon: LucideIcons.bell,
-                  label: 'الإشعارات',
-                  trailing: const CountBadge(count: sampleUnreadNotifications),
-                  onTap: () => openDrawerRoute(context, AppRoutes.notifications),
+                BlocBuilder<NotificationsCubit, NotificationsState>(
+                  builder: (context, state) => DrawerItem(
+                    icon: LucideIcons.bell,
+                    label: 'الإشعارات',
+                    trailing: state.unreadCount > 0
+                        ? CountBadge(count: state.unreadCount)
+                        : null,
+                    onTap: () =>
+                        openDrawerRoute(context, AppRoutes.notifications),
+                  ),
                 ),
                 DrawerItem(
                   icon: LucideIcons.user,
