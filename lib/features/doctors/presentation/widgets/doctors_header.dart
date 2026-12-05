@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../../../app/shell/widgets/app_menu_button.dart';
+import '../../../../app/shell/widgets/app_header_actions.dart';
 
 class DoctorsHeader extends StatelessWidget {
   const DoctorsHeader({super.key});
@@ -11,7 +11,7 @@ class DoctorsHeader extends StatelessWidget {
       children: [
         Text('الأطباء', style: Theme.of(context).textTheme.headlineMedium),
         const Spacer(),
-        const AppMenuButton(),
+        const AppHeaderActions(),
       ],
     );
   }

@@ -6,14 +6,15 @@ import '../utils/formaters.dart';
 
 class CountBadge extends StatelessWidget {
   final int count;
+  final double size;
 
-  const CountBadge({super.key, required this.count});
+  const CountBadge({super.key, required this.count, this.size = 22});
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      constraints: const BoxConstraints(minWidth: 22, minHeight: 22),
-      padding: const EdgeInsets.symmetric(horizontal: AppSizes.sm - 2),
+      constraints: BoxConstraints(minWidth: size, minHeight: size),
+      padding: const EdgeInsets.symmetric(horizontal: AppSizes.xs),
       alignment: Alignment.center,
       decoration: BoxDecoration(
         color: AppColors.error,
@@ -22,7 +23,7 @@ class CountBadge extends StatelessWidget {
       child: Text(
         Formatters.digits(count),
         style: Theme.of(context).textTheme.bodySmall?.copyWith(
-          fontSize: 12,
+          fontSize: size * 0.55,
           fontWeight: FontWeight.w700,
           color: Colors.white,
           height: 1.2,

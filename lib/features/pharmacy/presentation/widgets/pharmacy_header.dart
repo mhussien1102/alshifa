@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../../../app/shell/widgets/app_menu_button.dart';
+import '../../../../app/shell/widgets/app_header_actions.dart';
 import '../../../../core/constants/app_size.dart';
 import '../utils/pharmacy_actions.dart';
 import 'cart_badge_button.dart';
@@ -30,7 +30,7 @@ class PharmacyHeader extends StatelessWidget {
         const SizedBox(width: AppSizes.md),
         Text('الأدوية', style: Theme.of(context).textTheme.headlineMedium),
         const Spacer(),
-        const AppMenuButton(),
+        const AppHeaderActions(),
       ],
     );
   }

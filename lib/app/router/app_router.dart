@@ -16,7 +16,7 @@ import '../../features/pharmacy/presentation/pages/pharmacy_page.dart';
 import '../../features/pharmacy/presentation/pages/product_details_page.dart';
 import '../../features/splash/presentation/pages/splash_page.dart';
 import '../shell/main_shell.dart';
-import '../shell/widgets/app_menu_button.dart';
+import '../shell/widgets/app_header_actions.dart';
 import 'app_routes.dart';
 
 abstract final class AppRouter {
@@ -58,7 +58,7 @@ abstract final class AppRouter {
                 path: AppRoutes.home,
                 builder: (context, state) => const PlaceholderPage(
                   title: 'الرئيسية',
-                  action: AppMenuButton(),
+                  action: AppHeaderActions(),
                 ),
               ),
             ],
@@ -77,7 +77,7 @@ abstract final class AppRouter {
                 path: AppRoutes.records,
                 builder: (context, state) => const PlaceholderPage(
                   title: 'السجل الطبي',
-                  action: AppMenuButton(),
+                  action: AppHeaderActions(),
                 ),
               ),
             ],
@@ -96,7 +96,7 @@ abstract final class AppRouter {
                 path: AppRoutes.profile,
                 builder: (context, state) => const PlaceholderPage(
                   title: 'حسابي',
-                  action: AppMenuButton(),
+                  action: AppHeaderActions(),
                 ),
               ),
             ],

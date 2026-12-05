@@ -1,5 +1,7 @@
+import 'package:flutter/widgets.dart';
 import 'package:go_router/go_router.dart';
 
+import '../router/app_routes.dart';
 import 'shell_keys.dart';
 
 void switchTab(StatefulNavigationShell shell, int index) {
@@ -12,4 +14,8 @@ void openDrawer() {
 
 void closeDrawer() {
   mainScaffoldKey.currentState?.closeEndDrawer();
+}
+
+void openNotifications(BuildContext context) {
+  context.push(AppRoutes.notifications);
 }
