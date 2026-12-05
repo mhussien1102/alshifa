@@ -25,7 +25,7 @@ class _SplashBottomSectionState extends State<SplashBottomSection> {
         text: 'ابدأ',
         backgroundColor: AppColors.accent,
         foregroundColor: AppColors.primaryDark,
-        onPressed: () => goToLogin(context),
+        onPressed: () => continueFromSplash(context),
       )
           : SplashLoadingBar(
         key: const ValueKey('loading'),

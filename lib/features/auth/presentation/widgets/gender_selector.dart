@@ -5,7 +5,12 @@ import '../../../../core/constants/app_size.dart';
 import '../../../../core/widgets/selectable_option.dart';
 
 class GenderSelector extends FormField<String> {
-  GenderSelector({super.key, super.validator, super.onSaved})
+  GenderSelector({
+    super.key,
+    super.validator,
+    super.onSaved,
+    super.initialValue,
+  })
       : super(
     builder: (state) {
       final textTheme = Theme.of(state.context).textTheme;

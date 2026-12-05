@@ -21,12 +21,15 @@ class SummaryRow extends StatelessWidget {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Text(
-          label,
-          style: emphasized
-              ? textTheme.titleMedium?.copyWith(fontSize: 18)
-              : textTheme.bodyMedium?.copyWith(fontSize: 15),
+        Flexible(
+          child: Text(
+            label,
+            style: emphasized
+                ? textTheme.titleMedium?.copyWith(fontSize: 18)
+                : textTheme.bodyMedium?.copyWith(fontSize: 15),
+          ),
         ),
+        const SizedBox(width: 12),
         Text(
           value,
           style: emphasized

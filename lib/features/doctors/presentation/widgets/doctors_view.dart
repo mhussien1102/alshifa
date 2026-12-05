@@ -63,6 +63,7 @@ class DoctorsView extends StatelessWidget {
                     key: ValueKey(doctor.id),
                     doctor: doctor,
                     onBook: () => openBooking(context, doctor),
+                    onTap: () => openDoctorDetails(context, doctor),
                   );
                 },
               ),

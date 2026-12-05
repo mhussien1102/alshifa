@@ -7,22 +7,35 @@ import '../../../auth/domain/entities/user_summary.dart';
 
 class ProfileSummaryCard extends StatelessWidget {
   final UserSummary user;
+  final bool compact;
 
-  const ProfileSummaryCard({super.key, required this.user});
+  const ProfileSummaryCard({
+    super.key,
+    required this.user,
+    this.compact = false,
+  });
 
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
+    final nameColor = compact ? AppColors.textPrimary : Colors.white;
+    final subColor = compact
+        ? AppColors.textSecondary
+        : Colors.white.withValues(alpha: 0.75);
 
     return Container(
-      padding: const EdgeInsets.all(AppSizes.xl),
+      padding: EdgeInsets.all(compact ? AppSizes.lg : AppSizes.xl),
       decoration: BoxDecoration(
-        color: AppColors.primaryDark,
+        color: compact ? AppColors.surface : AppColors.primaryDark,
         borderRadius: BorderRadius.circular(AppSizes.radiusCard),
+        border: compact ? Border.all(color: AppColors.border) : null,
       ),
       child: Row(
         children: [
-          InitialAvatar(name: user.name, size: AppSizes.logo),
+          InitialAvatar(
+            name: user.name,
+            size: compact ? AppSizes.avatar : AppSizes.logo,
+          ),
           const SizedBox(width: AppSizes.lg),
           Expanded(
             child: Column(
@@ -33,16 +46,16 @@ class ProfileSummaryCard extends StatelessWidget {
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: textTheme.titleMedium?.copyWith(
-                    fontSize: 20,
-                    color: Colors.white,
+                    fontSize: compact ? 17 : 20,
+                    color: nameColor,
                   ),
                 ),
                 const SizedBox(height: AppSizes.xs),
                 Text(
                   'رقم الملف الطبي: ${user.fileNumber}',
                   style: textTheme.bodyMedium?.copyWith(
-                    fontSize: 14,
-                    color: Colors.white.withValues(alpha: 0.75),
+                    fontSize: compact ? 13 : 14,
+                    color: subColor,
                   ),
                 ),
               ],

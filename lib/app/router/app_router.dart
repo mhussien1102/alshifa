@@ -1,24 +1,41 @@
 import 'package:go_router/go_router.dart';
 
 import '../../core/widgets/placeholder_page.dart';
+import '../../features/appointments/presentation/pages/appointments_page.dart';
 import '../../features/auth/presentation/pages/confirm_account_page.dart';
 import '../../features/auth/presentation/pages/forgot_password_page.dart';
 import '../../features/auth/presentation/pages/login_page.dart';
 import '../../features/auth/presentation/pages/register_page.dart';
 import '../../features/auth/presentation/pages/reset_password_page.dart';
+import '../../features/doctors/data/datasources/doctors_sample_data.dart';
 import '../../features/doctors/domain/entities/doctor.dart';
 import '../../features/doctors/presentation/pages/book_appointment_page.dart';
+import '../../features/doctors/presentation/pages/doctor_details_page.dart';
 import '../../features/doctors/presentation/pages/doctors_page.dart';
+import '../../features/emergency_contacts/presentation/pages/emergency_contacts_page.dart';
+import '../../features/home/presentation/pages/home_page.dart';
+import '../../features/insurance/presentation/pages/insurance_page.dart';
+import '../../features/insurance/presentation/pages/insurance_update_page.dart';
+import '../../features/medical_records/domain/entities/medical_record.dart';
+import '../../features/medical_records/presentation/pages/lab_result_page.dart';
+import '../../features/medical_records/presentation/pages/prescription_details_page.dart';
+import '../../features/medical_records/presentation/pages/radiology_details_page.dart';
 import '../../features/medical_records/presentation/pages/medical_records_page.dart';
 import '../../features/notifications/presentation/pages/notification_page.dart';
+import '../../features/onboarding/presentation/pages/onboarding_page.dart';
 import '../../features/pharmacy/domain/entities/product.dart';
 import '../../features/pharmacy/presentation/pages/cart_page.dart';
+import '../../features/pharmacy/presentation/pages/my_orders_page.dart';
+import '../../features/pharmacy/presentation/pages/order_tracking_page.dart';
 import '../../features/pharmacy/presentation/pages/pharmacy_page.dart';
 import '../../features/pharmacy/presentation/pages/product_details_page.dart';
+import '../../features/profile/presentation/pages/personal_info_page.dart';
 import '../../features/profile/presentation/pages/profile_page.dart';
 import '../../features/splash/presentation/pages/splash_page.dart';
+import '../../features/support/presentation/pages/live_chat_page.dart';
+import '../../features/support/presentation/pages/support_page.dart';
+import '../../features/video_call/presentation/pages/video_call_page.dart';
 import '../shell/main_shell.dart';
-import '../shell/widgets/app_header_actions.dart';
 import 'app_routes.dart';
 
 abstract final class AppRouter {
@@ -28,6 +45,10 @@ abstract final class AppRouter {
       GoRoute(
         path: AppRoutes.splash,
         builder: (context, state) => const SplashPage(),
+      ),
+      GoRoute(
+        path: AppRoutes.onboarding,
+        builder: (context, state) => const OnboardingPage(),
       ),
       GoRoute(
         path: AppRoutes.login,
@@ -58,10 +79,7 @@ abstract final class AppRouter {
             routes: [
               GoRoute(
                 path: AppRoutes.home,
-                builder: (context, state) => const PlaceholderPage(
-                  title: 'الرئيسية',
-                  action: AppHeaderActions(),
-                ),
+                builder: (context, state) => const HomePage(),
               ),
             ],
           ),
@@ -115,8 +133,7 @@ abstract final class AppRouter {
       ),
       GoRoute(
         path: AppRoutes.support,
-        builder: (context, state) =>
-        const PlaceholderPage(title: 'الدعم والمساعدة'),
+        builder: (context, state) => const SupportPage(),
       ),
       GoRoute(
         path: AppRoutes.productDetails,
@@ -131,6 +148,84 @@ abstract final class AppRouter {
       GoRoute(
         path: AppRoutes.cart,
         builder: (context, state) => const CartPage(),
+      ),
+      GoRoute(
+        path: AppRoutes.orderTracking,
+        builder: (context, state) => const OrderTrackingPage(),
+      ),
+      GoRoute(
+        path: AppRoutes.appointments,
+        builder: (context, state) => const AppointmentsPage(),
+      ),
+      GoRoute(
+        path: AppRoutes.personalInfo,
+        builder: (context, state) => const PersonalInfoPage(),
+      ),
+      GoRoute(
+        path: AppRoutes.emergencyContacts,
+        builder: (context, state) => const EmergencyContactsPage(),
+      ),
+      GoRoute(
+        path: AppRoutes.insurance,
+        builder: (context, state) => const InsurancePage(),
+      ),
+      GoRoute(
+        path: AppRoutes.doctorDetails,
+        builder: (context, state) {
+          final doctor = state.extra as Doctor?;
+          if (doctor == null) {
+            return const PlaceholderPage(title: 'الطبيب غير موجود');
+          }
+          return DoctorDetailsPage(doctor: doctor);
+        },
+      ),
+      GoRoute(
+        path: AppRoutes.radiologyDetails,
+        builder: (context, state) {
+          final record = state.extra as MedicalRecord?;
+          if (record == null) {
+            return const PlaceholderPage(title: 'الأشعة غير موجودة');
+          }
+          return RadiologyDetailsPage(record: record);
+        },
+      ),
+      GoRoute(
+        path: AppRoutes.prescriptionDetails,
+        builder: (context, state) {
+          final record = state.extra as MedicalRecord?;
+          if (record == null) {
+            return const PlaceholderPage(title: 'الوصفة غير موجودة');
+          }
+          return PrescriptionDetailsPage(record: record);
+        },
+      ),
+      GoRoute(
+        path: AppRoutes.videoCall,
+        builder: (context, state) => VideoCallPage(
+          doctor: state.extra as Doctor? ?? sampleDoctors.first,
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.liveChat,
+        builder: (context, state) => const LiveChatPage(),
+      ),
+      GoRoute(
+        path: AppRoutes.insuranceUpdate,
+        builder: (context, state) => const InsuranceUpdatePage(),
+      ),
+      GoRoute(
+        path: AppRoutes.myOrders,
+        builder: (context, state) => const MyOrdersPage(),
+      ),
+      GoRoute(
+        path: AppRoutes.labResult,
+        builder: (context, state) {
+          final record = state.extra as MedicalRecord?;
+          if (record == null) {
+            return const PlaceholderPage(title: 'التحليل غير موجود');
+          }
+          return LabResultPage(record: record);
+        },
       ),
     ],
   );

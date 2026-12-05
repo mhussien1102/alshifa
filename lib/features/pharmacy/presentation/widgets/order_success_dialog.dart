@@ -10,7 +10,7 @@ class OrderSuccessDialog extends StatelessWidget {
     return const SuccessDialog(
       title: 'تم إتمام الطلب',
       message: 'شكرًا لك، تم استلام طلبك وسيتم تجهيزه وتوصيله في أقرب وقت.',
-      buttonText: 'العودة إلى المتجر',
+      buttonText: 'تتبّع الطلب',
     );
   }
 }

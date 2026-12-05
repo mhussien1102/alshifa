@@ -13,6 +13,10 @@ class UserCubit extends Cubit<UserSummary> {
     emit(UserSummary(name: name.trim(), fileNumber: _newFileNumber()));
   }
 
+  void updateName(String name) {
+    emit(UserSummary(name: name.trim(), fileNumber: state.fileNumber));
+  }
+
   String _newFileNumber() {
     final number = Random().nextInt(1000000).toString().padLeft(6, '0');
     return Formatters.digits(number);

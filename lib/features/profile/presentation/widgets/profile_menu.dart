@@ -16,22 +16,27 @@ class ProfileMenu extends StatelessWidget {
       ProfileMenuItem(
         icon: LucideIcons.user,
         label: 'بياناتي الشخصية',
-        onTap: () => openProfileSection(context, 'بياناتي الشخصية'),
+        onTap: () => openPersonalInfo(context),
       ),
       ProfileMenuItem(
         icon: LucideIcons.calendar,
         label: 'مواعيدي',
-        onTap: () => openProfileSection(context, 'مواعيدي'),
+        onTap: () => openAppointments(context),
+      ),
+      ProfileMenuItem(
+        icon: LucideIcons.package,
+        label: 'طلباتي',
+        onTap: () => openMyOrders(context),
       ),
       ProfileMenuItem(
         icon: LucideIcons.shield,
         label: 'التأمين الطبي',
-        onTap: () => openProfileSection(context, 'التأمين الطبي'),
+        onTap: () => openInsurance(context),
       ),
       ProfileMenuItem(
         icon: LucideIcons.phone,
         label: 'جهات اتصال الطوارئ',
-        onTap: () => openProfileSection(context, 'جهات اتصال الطوارئ'),
+        onTap: () => openEmergencyContacts(context),
       ),
       ProfileMenuItem(
         icon: LucideIcons.bell,

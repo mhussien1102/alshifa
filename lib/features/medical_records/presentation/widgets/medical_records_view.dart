@@ -61,6 +61,9 @@ class MedicalRecordsView extends StatelessWidget {
                           key: ValueKey(record.id),
                           record: record,
                           onDownload: () => downloadRecord(context, record),
+                          onTap: canOpenRecordDetails(record)
+                              ? () => openRecordDetails(context, record)
+                              : null,
                         );
                       },
                     ),

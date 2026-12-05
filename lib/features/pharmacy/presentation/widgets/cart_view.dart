@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/constants/app_size.dart';
-import '../../../../core/utils/navigation_actions.dart';
 import '../cubit/cart_cubit.dart';
 import '../cubit/cart_state.dart';
 import '../utils/cart_actions.dart';
@@ -15,9 +14,7 @@ class CartView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocConsumer<CartCubit, CartState>(
-      listenWhen: (previous, current) => !previous.isEmpty && current.isEmpty,
-      listener: (context, state) => goBack(context),
+    return BlocBuilder<CartCubit, CartState>(
       builder: (context, cart) {
         return Column(
           children: [
@@ -52,7 +49,7 @@ class CartView extends StatelessWidget {
                     onIncrement: () =>
                         context.read<CartCubit>().increment(item.product.id),
                     onDecrement: () =>
-                        context.read<CartCubit>().decrement(item.product.id),
+                        decrementCartItem(context, item.product.id),
                   );
                 },
               ),

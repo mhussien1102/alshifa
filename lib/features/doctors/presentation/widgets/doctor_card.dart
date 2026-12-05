@@ -3,6 +3,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../../../core/constants/app_colors.dart';
 import '../../../../core/constants/app_size.dart';
+import '../../../../core/widgets/app_card.dart';
 import '../../../../core/widgets/custom_button.dart';
 import '../../../../core/widgets/initial_avatar.dart';
 import '../../domain/entities/doctor.dart';
@@ -10,20 +11,21 @@ import '../../domain/entities/doctor.dart';
 class DoctorCard extends StatelessWidget {
   final Doctor doctor;
   final VoidCallback onBook;
+  final VoidCallback? onTap;
 
-  const DoctorCard({super.key, required this.doctor, required this.onBook});
+  const DoctorCard({
+    super.key,
+    required this.doctor,
+    required this.onBook,
+    this.onTap,
+  });
 
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
 
-    return Container(
-      padding: const EdgeInsets.all(AppSizes.lg),
-      decoration: BoxDecoration(
-        color: AppColors.surface,
-        borderRadius: BorderRadius.circular(AppSizes.radiusCard),
-        border: Border.all(color: AppColors.border),
-      ),
+    return AppCard(
+      onTap: onTap,
       child: Row(
         children: [
           InitialAvatar(name: doctor.name),

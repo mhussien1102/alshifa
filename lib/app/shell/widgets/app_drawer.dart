@@ -75,6 +75,11 @@ class AppDrawer extends StatelessWidget {
                   label: 'العربة',
                   onTap: () => openDrawerCart(context),
                 ),
+                DrawerItem(
+                  icon: LucideIcons.package,
+                  label: 'طلباتي',
+                  onTap: () => openDrawerRoute(context, AppRoutes.myOrders),
+                ),
                 BlocBuilder<NotificationsCubit, NotificationsState>(
                   builder: (context, state) => DrawerItem(
                     icon: LucideIcons.bell,

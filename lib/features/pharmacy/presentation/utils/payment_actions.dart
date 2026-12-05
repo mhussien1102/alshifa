@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 
+import '../../../../app/router/app_routes.dart';
 import '../cubit/cart_cubit.dart';
 import '../widgets/order_success_dialog.dart';
 import '../widgets/payment_sheet.dart';
@@ -29,5 +31,7 @@ Future<void> showOrderSuccess(BuildContext context) async {
     barrierDismissible: false,
     builder: (_) => const OrderSuccessDialog(),
   );
-  if (context.mounted) context.read<CartCubit>().clear();
+  if (!context.mounted) return;
+  context.read<CartCubit>().clear();
+  context.pushReplacement(AppRoutes.orderTracking);
 }

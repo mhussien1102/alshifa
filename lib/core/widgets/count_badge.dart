@@ -12,22 +12,28 @@ class CountBadge extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final label = count > 9 ? '${Formatters.digits(9)}+' : Formatters.digits(count);
+
     return Container(
-      constraints: BoxConstraints(minWidth: size, minHeight: size),
-      padding: const EdgeInsets.symmetric(horizontal: AppSizes.xs),
+      height: size,
+      constraints: BoxConstraints(minWidth: size),
+      padding: EdgeInsets.symmetric(
+        horizontal: label.length > 1 ? AppSizes.xs : 0,
+      ),
       alignment: Alignment.center,
       decoration: BoxDecoration(
         color: AppColors.error,
-        borderRadius: BorderRadius.circular(AppSizes.radiusPill),
+        borderRadius: BorderRadius.circular(size / 2),
       ),
       child: Text(
-        Formatters.digits(count),
+        label,
+        textAlign: TextAlign.center,
         style: Theme.of(context).textTheme.bodySmall?.copyWith(
-          fontSize: size * 0.55,
-          fontWeight: FontWeight.w700,
-          color: Colors.white,
-          height: 1.2,
-        ),
+              fontSize: size * 0.55,
+              fontWeight: FontWeight.w700,
+              color: Colors.white,
+              height: 1,
+            ),
       ),
     );
   }
