@@ -9,6 +9,7 @@ import '../../features/auth/presentation/pages/reset_password_page.dart';
 import '../../features/doctors/domain/entities/doctor.dart';
 import '../../features/doctors/presentation/pages/book_appointment_page.dart';
 import '../../features/doctors/presentation/pages/doctors_page.dart';
+import '../../features/medical_records/presentation/pages/medical_records_page.dart';
 import '../../features/notifications/presentation/pages/notification_page.dart';
 import '../../features/pharmacy/domain/entities/product.dart';
 import '../../features/pharmacy/presentation/pages/cart_page.dart';
@@ -75,10 +76,7 @@ abstract final class AppRouter {
             routes: [
               GoRoute(
                 path: AppRoutes.records,
-                builder: (context, state) => const PlaceholderPage(
-                  title: 'السجل الطبي',
-                  action: AppHeaderActions(),
-                ),
+                builder: (context, state) => const MedicalRecordsPage(),
               ),
             ],
           ),
