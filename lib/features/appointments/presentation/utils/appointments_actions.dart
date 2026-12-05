@@ -28,6 +28,10 @@ void rescheduleAppointment(BuildContext context, Appointment appointment) {
   context.push(AppRoutes.bookAppointment, extra: appointment.doctor);
 }
 
+void openVisitSummary(BuildContext context, Appointment appointment) {
+  context.push(AppRoutes.visitSummary, extra: appointment);
+}
+
 void bookNewAppointment(BuildContext context) {
   context.go(AppRoutes.doctors);
 }

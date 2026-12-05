@@ -20,6 +20,8 @@ void openInsurance(BuildContext context) => context.push(AppRoutes.insurance);
 void openEmergencyContacts(BuildContext context) =>
     context.push(AppRoutes.emergencyContacts);
 
+void openRoute(BuildContext context, String route) => context.push(route);
+
 void savePersonalInfo(
   BuildContext context,
   GlobalKey<FormState> formKey, {

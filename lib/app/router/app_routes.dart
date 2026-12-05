@@ -33,4 +33,16 @@ abstract final class AppRoutes {
   static const liveChat = '/live-chat';
   static const insuranceUpdate = '/insurance-update';
   static const myOrders = '/my-orders';
+
+  static const settings = '/settings';
+  static const favoriteDoctors = '/favorite-doctors';
+  static const medReminders = '/med-reminders';
+  static const addresses = '/addresses';
+  static const paymentMethods = '/payment-methods';
+  static const familyMembers = '/family-members';
+  static const visitSummary = '/visit-summary';
+  static const rateDoctor = '/rate-doctor';
+  static const vitals = '/vitals';
+  static const aboutHospital = '/about-hospital';
+  static const invoices = '/invoices';
 }

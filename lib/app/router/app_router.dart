@@ -1,6 +1,18 @@
 import 'package:go_router/go_router.dart';
 
 import '../../core/widgets/placeholder_page.dart';
+import '../../features/addresses/presentation/pages/addresses_page.dart';
+import '../../features/appointments/domain/entities/appointment.dart';
+import '../../features/family/presentation/pages/family_members_page.dart';
+import '../../features/favorites/presentation/pages/favorite_doctors_page.dart';
+import '../../features/hospital_info/presentation/pages/about_hospital_page.dart';
+import '../../features/invoices/presentation/pages/invoices_page.dart';
+import '../../features/medications/presentation/pages/med_reminders_page.dart';
+import '../../features/payment_methods/presentation/pages/payment_methods_page.dart';
+import '../../features/settings/presentation/pages/settings_page.dart';
+import '../../features/visits/presentation/pages/rate_doctor_page.dart';
+import '../../features/visits/presentation/pages/visit_summary_page.dart';
+import '../../features/vitals/presentation/pages/vitals_page.dart';
 import '../../features/appointments/presentation/pages/appointments_page.dart';
 import '../../features/auth/presentation/pages/confirm_account_page.dart';
 import '../../features/auth/presentation/pages/forgot_password_page.dart';
@@ -226,6 +238,58 @@ abstract final class AppRouter {
           }
           return LabResultPage(record: record);
         },
+      ),
+      GoRoute(
+        path: AppRoutes.settings,
+        builder: (context, state) => const SettingsPage(),
+      ),
+      GoRoute(
+        path: AppRoutes.favoriteDoctors,
+        builder: (context, state) => const FavoriteDoctorsPage(),
+      ),
+      GoRoute(
+        path: AppRoutes.medReminders,
+        builder: (context, state) => const MedRemindersPage(),
+      ),
+      GoRoute(
+        path: AppRoutes.addresses,
+        builder: (context, state) => const AddressesPage(),
+      ),
+      GoRoute(
+        path: AppRoutes.paymentMethods,
+        builder: (context, state) => const PaymentMethodsPage(),
+      ),
+      GoRoute(
+        path: AppRoutes.familyMembers,
+        builder: (context, state) => const FamilyMembersPage(),
+      ),
+      GoRoute(
+        path: AppRoutes.visitSummary,
+        builder: (context, state) {
+          final appointment = state.extra as Appointment?;
+          if (appointment == null) {
+            return const PlaceholderPage(title: 'الزيارة غير موجودة');
+          }
+          return VisitSummaryPage(appointment: appointment);
+        },
+      ),
+      GoRoute(
+        path: AppRoutes.rateDoctor,
+        builder: (context, state) => RateDoctorPage(
+          doctor: state.extra as Doctor? ?? sampleDoctors.first,
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.vitals,
+        builder: (context, state) => const VitalsPage(),
+      ),
+      GoRoute(
+        path: AppRoutes.aboutHospital,
+        builder: (context, state) => const AboutHospitalPage(),
+      ),
+      GoRoute(
+        path: AppRoutes.invoices,
+        builder: (context, state) => const InvoicesPage(),
       ),
     ],
   );

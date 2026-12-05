@@ -113,6 +113,11 @@ class AppDrawer extends StatelessWidget {
               child: Column(
                 children: [
                   DrawerItem(
+                    icon: LucideIcons.settings,
+                    label: 'الإعدادات',
+                    onTap: () => openDrawerRoute(context, AppRoutes.settings),
+                  ),
+                  DrawerItem(
                     icon: Icons.help_outline_rounded,
                     label: 'الدعم والمساعدة',
                     onTap: () => openDrawerRoute(context, AppRoutes.support),

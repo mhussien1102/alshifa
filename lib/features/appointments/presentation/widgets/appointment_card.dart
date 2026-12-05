@@ -15,12 +15,14 @@ class AppointmentCard extends StatelessWidget {
   final Appointment appointment;
   final VoidCallback onReschedule;
   final VoidCallback onCancel;
+  final VoidCallback? onSummary;
 
   const AppointmentCard({
     super.key,
     required this.appointment,
     required this.onReschedule,
     required this.onCancel,
+    this.onSummary,
   });
 
   @override
@@ -88,6 +90,15 @@ class AppointmentCard extends StatelessWidget {
               ],
             ),
           ),
+          if (status == AppointmentStatus.completed && onSummary != null) ...[
+            const SizedBox(height: AppSizes.md + 2),
+            CustomButton(
+              text: 'ملخص الزيارة',
+              type: CustomButtonType.outlined,
+              height: AppSizes.circleButton,
+              onPressed: onSummary,
+            ),
+          ],
           if (appointment.isUpcoming) ...[
             const SizedBox(height: AppSizes.md + 2),
             Row(

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../../../core/constants/app_colors.dart';
@@ -8,6 +9,7 @@ import '../../../../core/utils/navigation_actions.dart';
 import '../../../../core/widgets/initial_avatar.dart';
 import '../../domain/entities/doctor.dart';
 import '../../domain/entities/doctor_profile.dart';
+import '../../../favorites/presentation/cubit/favorites_cubit.dart';
 
 class DoctorDetailsHeader extends StatefulWidget {
   final Doctor doctor;
@@ -24,12 +26,13 @@ class DoctorDetailsHeader extends StatefulWidget {
 }
 
 class _DoctorDetailsHeaderState extends State<DoctorDetailsHeader> {
-  bool _favorite = false;
-
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
     final profile = widget.profile;
+    final isFavorite = context.select<FavoritesCubit, bool>(
+      (cubit) => cubit.state.contains(widget.doctor.id),
+    );
     final rating = Formatters.digits(profile.rating.toStringAsFixed(1))
         .replaceAll('.', '٫');
 
@@ -59,8 +62,9 @@ class _DoctorDetailsHeaderState extends State<DoctorDetailsHeader> {
               _HeaderButton(
                 icon: LucideIcons.heart,
                 tooltip: 'المفضلة',
-                filled: _favorite,
-                onPressed: () => setState(() => _favorite = !_favorite),
+                filled: isFavorite,
+                onPressed: () =>
+                    context.read<FavoritesCubit>().toggle(widget.doctor.id),
               ),
             ],
           ),

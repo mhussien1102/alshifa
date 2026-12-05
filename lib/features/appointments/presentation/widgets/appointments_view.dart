@@ -72,6 +72,7 @@ class AppointmentsView extends StatelessWidget {
                           onReschedule: () =>
                               rescheduleAppointment(context, item),
                           onCancel: () => cancelAppointment(context, item),
+                          onSummary: () => openVisitSummary(context, item),
                         );
                       },
                     ),

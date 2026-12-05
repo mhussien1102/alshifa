@@ -24,6 +24,10 @@ class CustomTextField extends StatefulWidget {
   final Color? fillColor;
   final ValueChanged<String>? onSubmitted;
 
+  /// اتجاه الكتابة. لو متحددش، الإيميل والتليفون والأرقام وكلمة السر
+  /// بيتكتبوا من الشمال لليمين، عشان رموز زي @ و + متتقلبش جوه الواجهة العربي.
+  final TextDirection? textDirection;
+
   const CustomTextField({
     super.key,
     required this.label,
@@ -43,6 +47,7 @@ class CustomTextField extends StatefulWidget {
     this.prefixIcon,
     this.fillColor,
     this.onSubmitted,
+    this.textDirection,
   });
 
   @override
@@ -51,6 +56,22 @@ class CustomTextField extends StatefulWidget {
 
 class _CustomTextFieldState extends State<CustomTextField> {
   late bool _obscure = widget.isPassword || widget.obscureText;
+
+  static const _ltrKeyboards = [
+    TextInputType.emailAddress,
+    TextInputType.phone,
+    TextInputType.number,
+    TextInputType.url,
+    TextInputType.visiblePassword,
+  ];
+
+  bool get _isLtr =>
+      widget.isPassword ||
+      widget.obscureText ||
+      _ltrKeyboards.contains(widget.keyboardType);
+
+  TextDirection? get _direction =>
+      widget.textDirection ?? (_isLtr ? TextDirection.ltr : null);
 
   @override
   Widget build(BuildContext context) {
@@ -63,6 +84,11 @@ class _CustomTextFieldState extends State<CustomTextField> {
           controller: widget.controller,
           validator: widget.validator,
           keyboardType: widget.keyboardType,
+          textDirection: _direction,
+          // النص الإنجليزي يفضل لازق في يمين الحقل زي باقي الواجهة.
+          textAlign: _direction == TextDirection.ltr
+              ? TextAlign.right
+              : TextAlign.start,
           textInputAction: widget.textInputAction,
           inputFormatters: widget.inputFormatters,
           obscureText: _obscure,
