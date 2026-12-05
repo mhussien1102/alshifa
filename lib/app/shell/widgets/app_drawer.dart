@@ -6,7 +6,8 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../core/constants/app_size.dart';
 import '../../../core/widgets/count_badge.dart';
-import '../../../features/auth/data/datasources/sample_user_data.dart';
+import '../../../features/auth/domain/entities/user_summary.dart';
+import '../../../features/auth/presentation/cubit/user_cubit.dart';
 import '../../../features/notifications/presentation/cubit/notification_cubit.dart';
 import '../../../features/notifications/presentation/cubit/notification_state.dart';
 import '../../router/app_routes.dart';
@@ -27,7 +28,10 @@ class AppDrawer extends StatelessWidget {
     return Drawer(
       child: Column(
         children: [
-          DrawerProfileHeader(user: sampleUser, onClose: closeDrawer),
+          BlocBuilder<UserCubit, UserSummary>(
+            builder: (context, user) =>
+                DrawerProfileHeader(user: user, onClose: closeDrawer),
+          ),
           Expanded(
             child: ListView(
               padding: const EdgeInsets.fromLTRB(

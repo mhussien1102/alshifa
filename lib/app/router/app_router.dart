@@ -15,6 +15,7 @@ import '../../features/pharmacy/domain/entities/product.dart';
 import '../../features/pharmacy/presentation/pages/cart_page.dart';
 import '../../features/pharmacy/presentation/pages/pharmacy_page.dart';
 import '../../features/pharmacy/presentation/pages/product_details_page.dart';
+import '../../features/profile/presentation/pages/profile_page.dart';
 import '../../features/splash/presentation/pages/splash_page.dart';
 import '../shell/main_shell.dart';
 import '../shell/widgets/app_header_actions.dart';
@@ -92,10 +93,7 @@ abstract final class AppRouter {
             routes: [
               GoRoute(
                 path: AppRoutes.profile,
-                builder: (context, state) => const PlaceholderPage(
-                  title: 'حسابي',
-                  action: AppHeaderActions(),
-                ),
+                builder: (context, state) => const ProfilePage(),
               ),
             ],
           ),

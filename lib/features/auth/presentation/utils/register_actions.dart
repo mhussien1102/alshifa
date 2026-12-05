@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../app/router/app_routes.dart';
+import '../cubit/user_cubit.dart';
 import '../widgets/birth_date_sheet.dart';
 
 Future<void> pickBirthDate(
@@ -19,10 +21,12 @@ Future<void> pickBirthDate(
 
 void submitRegister(
     BuildContext context,
-    GlobalKey<FormState> formKey,
-    String email,
-    ) {
+    GlobalKey<FormState> formKey, {
+    required String name,
+    required String email,
+    }) {
   if (formKey.currentState?.validate() ?? false) {
+    context.read<UserCubit>().register(name);
     context.push(AppRoutes.otp, extra: email);
   }
 }

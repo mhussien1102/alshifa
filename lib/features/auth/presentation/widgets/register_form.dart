@@ -124,7 +124,8 @@ class _RegisterFormState extends State<RegisterForm> {
               onPressed: () => submitRegister(
                 context,
                 _formKey,
-                _emailController.text.trim(),
+                name: _nameController.text,
+                email: _emailController.text.trim(),
               ),
             ),
             const SizedBox(height: AppSizes.lg),

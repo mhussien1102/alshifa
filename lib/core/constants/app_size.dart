@@ -36,6 +36,7 @@ abstract final class AppSizes {
   static const double cartButton = 48;
   static const double circleButton = 44;
   static const double recordIcon = 48;
+  static const double profileMenuItem = 60;
   static const double bottomNavHeight = 72;
   static const double productCardHeight = 304;
   static const double splashLogo = 132;
